@@ -8,6 +8,16 @@ The [one-time Phase 1 dry-run report](docs/e2e-dryrun-gap-report.md) records whi
 
 The [grounded CV proposal pipeline](docs/specs/2026-11-16-grounded-cv-approval.md) now reads one private DOCX CV at runtime and checks every extracted fact against a numbered source paragraph. It produces a private version 1 proposal with pending decisions, not a ready-to-send document. For example, a fictional Example Labs line can be suggested for a keyboard-navigation requirement, but rejection keeps the original line. PDF-only input and a live approval interface are not yet supported.
 
+## Start here
+
+| Topic                        | Where                                                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Documentation index          | [docs/README.md](docs/README.md)                                                                           |
+| System specifications        | [docs/specs/README.md](docs/specs/README.md)                                                               |
+| Repository rules and gates   | [AGENTS.md](AGENTS.md)                                                                                     |
+| Claude Code entry and skills | [CLAUDE.md](CLAUDE.md), [docs/claude-setup.md](docs/claude-setup.md), [`.claude/skills/`](.claude/skills/) |
+| Current scope and changelog  | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)                                                                   |
+
 ## Help / usage
 
 Install Node.js 22 (see `.nvmrc`) and pnpm 9, then run these commands from the repository root:

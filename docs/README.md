@@ -1,5 +1,7 @@
 # Documentation
 
+[Claude Code setup](claude-setup.md) records permission rules for this repository (moved from [CLAUDE.md](../CLAUDE.md)). Agent playbooks live under [`.claude/skills/`](../.claude/skills/).
+
 The [KB autofill worker integration](specs/kb-autofill.md#worker-integration-gap-3) explains why the default client only plans content changes and how pending references remain pending. For example, `example-topic` can be proposed without opening a real content pull request.
 
 The [worker-to-content mapping](specs/module-content-mapping.md) describes how reviewed metadata converts a fictional worker result without publishing it. For example, a pending knowledge-base reference stays pending.
