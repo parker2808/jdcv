@@ -19,12 +19,12 @@ Authority: [AGENTS.md](../../../AGENTS.md) workflow section.
 
 ## Context script
 
-[scripts/check-context.sh](../../../scripts/check-context.sh) compares `origin/main...HEAD`:
+[scripts/check-context.sh](../../../scripts/check-context.sh) compares `origin/main...HEAD` (optional base argument, default `origin/main`):
 
-- Any PR with changes must include `README.md`.
-- Non-`docs/**`-only PRs must also include `PROJECT_CONTEXT.md`.
+- When the diff is non-empty, the change list must include `README.md`.
+- When any changed path is not under `docs/` and is not exactly `README.md`, the change list must also include `PROJECT_CONTEXT.md` (paths under `docs/` and `README.md` alone do not trigger this rule).
 
-Run it locally before push when the PR touches code or root docs:
+Run it locally before push when the PR may touch paths outside `docs/` and `README.md`:
 
 ```sh
 scripts/check-context.sh

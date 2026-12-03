@@ -30,7 +30,7 @@ Read [scripts/check.sh](../../../scripts/check.sh) before claiming readiness. In
 
 ## Shared Mac hygiene (reference AGENTS.md)
 
-Before a full test suite, build, browser run, Docker job, or PDF render on the Mac, read the first number from `sysctl -n vm.loadavg`: below 25 proceed; 25–40 light work only; above 40 wait two minutes and recheck. Run heavy gates with `flock ~/.t3/locks/lilp-e2e.lock <command>` (or `lockf` when `flock` is unavailable). Prefer free CI for heavy checks when possible.
+Before a full test suite, build, browser run, Docker job, or PDF render on the Mac, read the first number from `sysctl -n vm.loadavg`: below 25 proceed; 25–40 light work only; above 40 wait two minutes and recheck. Run heavy gates with the shared lock command given in AGENTS.md (or `lockf` when `flock` is unavailable). Prefer free CI for heavy checks when possible.
 
 If a future step launches Chrome or Chromium locally, both `--use-mock-keychain` and `--password-store=basic` are required; otherwise **NOT RUN**.
 
