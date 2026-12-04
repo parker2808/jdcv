@@ -15,7 +15,7 @@ The [grounded CV proposal pipeline](docs/specs/2026-11-16-grounded-cv-approval.m
 | Documentation index          | [docs/README.md](docs/README.md)                                                                           |
 | System specifications        | [docs/specs/README.md](docs/specs/README.md)                                                               |
 | Repository rules and gates   | [AGENTS.md](AGENTS.md)                                                                                     |
-| Claude Code entry and skills | [CLAUDE.md](CLAUDE.md), [docs/claude-setup.md](docs/claude-setup.md), [`.claude/skills/`](.claude/skills/) |
+| Claude Code entry and skills | [CLAUDE.md](CLAUDE.md), [docs/claude-setup.md](docs/claude-setup.md), [`.agents/skills/`](.agents/skills/) (`.claude/skills` is a symlink for Claude Code) |
 | Current scope and changelog  | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)                                                                   |
 
 ## Help / usage
