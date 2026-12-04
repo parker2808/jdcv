@@ -4,7 +4,7 @@ JDCV Prep helps turn a job description into a tailored CV and interview study pa
 
 ## Current state
 
-The repository is pre-alpha and contains a workspace starter, a local file job queue, shared module contracts, an injectable module lifecycle, a standalone CV renderer with a fictional sample template, pure prompt templates, quality gates, and a Mac worker with a fake-model dry run. Phase 1 is owner-only: the planned web view will show results and link to a Telegram conversation. No production service, personal CV, account integration, or deployment exists in this repository yet.
+The repository is pre-alpha and contains a workspace starter, a local file job queue, shared module contracts, an injectable module lifecycle, a standalone CV renderer with a fictional sample template, pure prompt templates, quality gates, and a Mac worker with a fake-model dry run. Phase 1 is owner-only: the planned web view will show results and link to a Telegram conversation. No production service, personal CV, account integration, or deployment exists in this repository yet. Documentation and agent setup include a short [CLAUDE.md](CLAUDE.md) entry point, [docs/claude-setup.md](docs/claude-setup.md) for Claude Code permissions, and jdcv-specific skills under [`.claude/skills/`](.claude/skills/).
 
 The [isolated Phase 1 dry run](docs/e2e-dryrun-gap-report.md) completed one fictional bot-to-worker queue job, but its output could not be used for approved CV export, bot delivery, or the private content schema. An explicit pure mapper now prepares a content document only when reviewed metadata and nonempty key points are supplied; it does not connect the worker to publication. A separate adapted fixture rendered in the local web app; this is not a successful end-to-end CV run. The report lists five integration gaps and no production effects.
 
@@ -24,6 +24,7 @@ The production data service and its configuration are not available yet. `JobQue
 
 ## Changelog
 
+- 4 Dec 2026: Added README “Start here” table, [docs/claude-setup.md](docs/claude-setup.md), shortened [CLAUDE.md](CLAUDE.md), AGENTS.md skills pointer, and `.claude/skills/` playbooks (`jdcv-gate`, `grounded-cv-gates`, `cv-render-pdf`, `jdcv-context-pr`). Documentation only; no runtime change.
 - 25 Nov 2026: Added `CLAUDE.md` and `.claude/settings.json` for Claude Code (permissions only; AGENTS.md is unchanged and stays canonical). It records that Cursor via T3 writes code while Claude plans and reviews, with the 24-25 Nov 2026 setup batch as a one-time exception, and that gates run only in a fresh `origin/main` worktree. Open item: AGENTS.md still states an 08:00–23:00 ICT merge and deploy window and quiet hours, which differ from the 24/7 rule in the shared common rules (Parker kept AGENTS.md as is on 24 Nov 2026); Parker or the coordinator should reconcile it in a separate change. No runtime change.
 - 2026-11-18: Document Parker’s task-scoped full decision authority in AGENTS.md; all existing gates remain mandatory. No runtime change.
 

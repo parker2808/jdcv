@@ -27,3 +27,16 @@ Task 3b will expand this section with examples and a readability gate. Apply the
 5. Avoid clipped bullets, label walls, keyword stuffing, and filler. Use bullets only for genuinely parallel ideas.
 6. Keep paragraphs short. Give a 30-second answer first for interview questions, then a deeper answer.
 7. Write Vietnamese naturally rather than translating word by word; keep familiar English technical terms.
+
+## Agent skills
+
+Claude Code can load playbooks from `.claude/skills/<name>/SKILL.md` (see [CLAUDE.md](CLAUDE.md)). Use them for repo-specific procedure; they do not override this file or [docs/claude-setup.md](docs/claude-setup.md).
+
+| Skill             | When                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| jdcv-gate         | Local `scripts/check.sh`, loadavg/flock, CI Gotenberg PDF without Docker on the Mac |
+| grounded-cv-gates | `packages/gates` and grounded CV approval boundaries                                |
+| cv-render-pdf     | `packages/cv-render` DOCX/PDF export and tests                                      |
+| jdcv-context-pr   | README + PROJECT_CONTEXT same-PR rule and `scripts/check-context.sh`                |
+
+Shared hygiene skills used by name only when relevant: local-gate-first, secrets-hygiene, typescript-best-practices, tdd-bugfix, chrome-worktree-gate, docs-sync-for-pr, ui-before-after-evidence.
