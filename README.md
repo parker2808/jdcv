@@ -10,6 +10,16 @@ The [grounded CV proposal pipeline](docs/specs/2026-11-16-grounded-cv-approval.m
 
 The opt-in [published portfolio source](docs/specs/2026-11-16-portfolio-cv-source.md) supplies the same numbered facts without keeping a second Word CV in sync. For example, a published Example Labs project highlight can support a pending proposal, but it cannot approve that proposal.
 
+## Start here
+
+| Topic                        | Where                                                                                                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation index          | [docs/README.md](docs/README.md)                                                                                                                           |
+| System specifications        | [docs/specs/README.md](docs/specs/README.md)                                                                                                               |
+| Repository rules and gates   | [AGENTS.md](AGENTS.md)                                                                                                                                     |
+| Claude Code entry and skills | [CLAUDE.md](CLAUDE.md), [docs/claude-setup.md](docs/claude-setup.md), [`.agents/skills/`](.agents/skills/) (`.claude/skills` is a symlink for Claude Code) |
+| Current scope and changelog  | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)                                                                                                                   |
+
 ## Help / usage
 
 Install Node.js 22 (see `.nvmrc`) and pnpm 9, then run these commands from the repository root:
@@ -74,3 +84,7 @@ After a trusted caller collects each owner's decision and `exportApprovedCv` pas
 ## Prompt package usage
 
 Import `generatorPrompt`, `interviewerPrompt`, `examinerPrompt`, and `readabilityPrompt` from `@jdcv/prompts` when a caller can supply separate private `JobFiles` and an `Audience`; each call returns instruction text, not file contents. For example, point `files.jd` to `/private/jobs/alex-example/jd.txt`, not to the JD text itself. A prompt rejects invalid or oversized paths and turns over 6,144 UTF-8 bytes. The Mac worker still uses an injected builder because its current single-input file and three-result gate differ from the prompt package's separate input, proposal, transcript, examination, and independent readability files. Connecting them requires migrating those private file contracts and gate checks together; do not assume the stand-in already applies the prompt package's policy. Run `pnpm exec vitest run packages/prompts/src/index.test.ts` for focused tests; see [package usage](packages/prompts/README.md) for the typed gate inputs.
+
+Agent authority: [Full decision authority](AGENTS.md#full-decision-authority) is task-scoped; the shared safety gates still apply.
+
+Claude Code setup: [CLAUDE.md](CLAUDE.md) is a short entry point that defers to [AGENTS.md](AGENTS.md), and [`.claude/settings.json`](.claude/settings.json) sets Claude Code permissions. It allows repo reads, the local gate, read-only git commands and pushes of feature branches (`chore/`, `feat/`, `fix/`, `docs/`, `test/`). It denies reading secrets and private CV or queue data, pushes to `main`, force pushes, `--no-verify` commits and production deploys. Edits under `.agents/**` ask first, same as `.claude/**`. For example, `git push -u origin chore/example` is allowed, but `git push --force origin main` is denied. The rules are best-effort; branch protection and review remain the real guards. Documentation and configuration only; no runtime change.
