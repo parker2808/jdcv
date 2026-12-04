@@ -28,9 +28,12 @@ Task 3b will expand this section with examples and a readability gate. Apply the
 6. Keep paragraphs short. Give a 30-second answer first for interview questions, then a deeper answer.
 7. Write Vietnamese naturally rather than translating word by word; keep familiar English technical terms.
 
-## Agent skills
+## Skills
 
-Claude Code can load playbooks from `.claude/skills/<name>/SKILL.md` (see [CLAUDE.md](CLAUDE.md)). Use them for repo-specific procedure; they do not override this file or [docs/claude-setup.md](docs/claude-setup.md).
+- **Repo-local skills:** `.agents/skills/<name>/SKILL.md` (Agent Skills standard). `.claude/skills` is a **relative symlink** to `../.agents/skills` for Claude Code only; do not treat it as a second canonical tree.
+- **Core skills (user-level):** `~/.agents/skills` (installed from Parker's private memory repo when Parker approves). `~/.claude/skills` and `~/.cursor/skills` should point at the same tree (symlink or copy per that repo's agent-neutral skills runbook).
+- **How to load:** When your agent has a skill loader, use it when a skill description matches the task. Otherwise open the `SKILL.md` path directly.
+- **Authority:** Skills never override this file, [docs/claude-setup.md](docs/claude-setup.md), or repo gates; skills are not authority or proof of live state.
 
 | Skill             | When                                                                                |
 | ----------------- | ----------------------------------------------------------------------------------- |
