@@ -6,11 +6,11 @@ JDCV Prep is public. Read `PROJECT_CONTEXT.md` and `docs/LESSONS.md` before maki
 
 When Parker assigns a task with “có toàn quyền quyết định” to a Grok Bot assistant or the Parker Telegram bot, it may assign T3 coding and review, choose next steps, coordinate bots and threads, merge, deploy, and re-test that task without asking again.
 At task start, check required permissions and access; ask Parker once, immediately, for exactly what is missing.
-Every existing gate and ban remains mandatory: green CI, review with no P0–P2 findings, privacy, PR #50 backups/rollback/startup logs, 08:00–23:00 ICT merges/deploys, pinned T3 threads, interview-senior-fe PR #27, no paid runners, same-PR README/help updates, and quiet hours. See [COMMON_RULES §3](<private-memory-repo>/rules/COMMON_RULES.md#3-merging-absolute).
+Every existing gate and ban remains mandatory: green CI, review with no P0–P2 findings, privacy, PR #50 backups/rollback/startup logs, pinned T3 threads, interview-senior-fe PR #27, no paid runners, and same-PR README/help updates. Merges and deploys may run at any time. See [COMMON_RULES §3](<private-memory-repo>/rules/COMMON_RULES.md#3-merging-absolute).
 
 ## Workflow
 
-- Use one task, one branch, and one pull request. Update `README.md` and `PROJECT_CONTEXT.md` in the same pull request. Run `scripts/check.sh` before opening it; continuous integration (CI) must be green before a human merges it. Never merge or deploy without explicit owner approval.
+- Use one task, one branch, and one pull request. Update `README.md` and `PROJECT_CONTEXT.md` in the same pull request. Run `scripts/check.sh` and `bash scripts/check-context.sh` before opening it; continuous integration (CI) must be green before a human merges it. Never merge or deploy without explicit owner approval.
 - Keep secrets, personal information, real CVs, and private repository names out of this public repository. Use placeholders such as `<private-content-repo>` and fake sample data such as "Alex Example". Review the entire diff for accidental disclosure.
 - Use Node.js 22 and pnpm 9. Source goes in `apps/` or `packages/`; tests live beside the source. Data from users belongs in protected storage, not tracked files.
 - Before a full test suite, build, browser run, Docker job, or PDF render on the Mac, read the first number from `sysctl -n vm.loadavg`. Below 25, proceed; from 25 to 40, do light work only; above 40, wait two minutes and check again. Run every heavy gate with `flock ~/.t3/locks/lilp-e2e.lock <command>`, or `lockf` when `flock` is unavailable. Let free CI runners handle heavy checks when possible.

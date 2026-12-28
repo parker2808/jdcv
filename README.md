@@ -33,7 +33,7 @@ pnpm --filter @jdcv/mac-worker start -- --help
 pnpm --filter @jdcv/module-lifecycle cli --help
 ```
 
-`pnpm check` runs formatting, lint, type checking, a generated JSON Schema freshness check, unit tests, and a build. Generate schemas only after changing the contract. `scripts/check.sh` runs the local pull-request gate, including a secrets scan when gitleaks is installed and a whitespace check. For example, run the script before opening a pull request for a new parser, even if its unit tests pass.
+`pnpm check` runs formatting, lint, type checking, a generated JSON Schema freshness check, unit tests, and a build. Generate schemas only after changing the contract. `scripts/check.sh` runs the local pull-request gate, including a secrets scan when gitleaks is installed and a whitespace check. `bash scripts/check-context.sh` verifies that the pull request updates `README.md` and, for non-documentation-only changes, `PROJECT_CONTEXT.md`. For example, run both scripts before opening a pull request for a new parser, even if its unit tests pass.
 
 `toContentModule(workerModule, reviewedMeta)` in `@jdcv/contracts` prepares a worker study module for the owner-only content schema without publishing it. Supply reviewed bilingual role, level, title, summary, organization alias, date, lifecycle status, and tags; the function rejects an empty key-point list rather than making up an answer. For example, `example-module` can keep a pending knowledge-base link while a review ID becomes a content reference string. A separate owner-reviewed integration must derive the index row, run the owning content validator, and open any content pull request. See the [mapping rules](docs/specs/module-content-mapping.md).
 
