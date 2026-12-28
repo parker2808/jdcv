@@ -26,6 +26,7 @@ The production data service and its configuration are not available yet. `JobQue
 
 ## Changelog
 
+- 28 Dec 2026: Aligned AGENTS.md with the shared twenty-four-hour merge and deploy policy (removed the former ICT window and quiet-hours wording) and listed `bash scripts/check-context.sh` next to `scripts/check.sh` before opening a pull request. Resolves the 25 Nov 2026 open item about hours drift. Documentation only; no runtime change.
 - 5 Dec 2026: Claude Code permissions — `Edit(.agents/**)` and `Write(.agents/**)` in the ask array (same as `.claude/**`); deny unchanged. Documentation only; no runtime change.
 - 4 Dec 2026: Agent-neutral skills layout — canonical playbooks in `.agents/skills/`, `.claude/skills` relative symlink to `../.agents/skills`, pre-commit EOF hook skips symlink staged entries; `scripts/check-staged-eof.py` fail-closed on garbled raw output. Documentation and hooks only; no runtime change.
 - 4 Dec 2026: Added README “Start here” table, [docs/claude-setup.md](docs/claude-setup.md), shortened [CLAUDE.md](CLAUDE.md), AGENTS.md skills pointer, and `.claude/skills/` playbooks (`jdcv-gate`, `grounded-cv-gates`, `cv-render-pdf`, `jdcv-context-pr`). Documentation only; no runtime change.
