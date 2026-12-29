@@ -26,10 +26,11 @@ The production data service and its configuration are not available yet. `JobQue
 
 ## Changelog
 
+- 30 Dec 2026: AGENTS.md — drop the local 08:00–23:00 ICT merge/deploy window and quiet-hours text; align with shared common rules. Add the approved-plan merge exception under the in-force approved-plan entry of the exceptions register in `<private-memory-repo>`. Documentation only; no runtime change.
 - 5 Dec 2026: Claude Code permissions — `Edit(.agents/**)` and `Write(.agents/**)` in the ask array (same as `.claude/**`); deny unchanged. Documentation only; no runtime change.
 - 4 Dec 2026: Agent-neutral skills layout — canonical playbooks in `.agents/skills/`, `.claude/skills` relative symlink to `../.agents/skills`, pre-commit EOF hook skips symlink staged entries; `scripts/check-staged-eof.py` fail-closed on garbled raw output. Documentation and hooks only; no runtime change.
 - 4 Dec 2026: Added README “Start here” table, [docs/claude-setup.md](docs/claude-setup.md), shortened [CLAUDE.md](CLAUDE.md), AGENTS.md skills pointer, and `.claude/skills/` playbooks (`jdcv-gate`, `grounded-cv-gates`, `cv-render-pdf`, `jdcv-context-pr`). Documentation only; no runtime change.
-- 25 Nov 2026: Added `CLAUDE.md` and `.claude/settings.json` for Claude Code (permissions only; AGENTS.md is unchanged and stays canonical). It records that Cursor via T3 writes code while Claude plans and reviews, with the 24-25 Nov 2026 setup batch as a one-time exception, and that gates run only in a fresh `origin/main` worktree. Open item: AGENTS.md still states an 08:00–23:00 ICT merge and deploy window and quiet hours, which differ from the 24/7 rule in the shared common rules (Parker kept AGENTS.md as is on 24 Nov 2026); Parker or the coordinator should reconcile it in a separate change. No runtime change.
+- 25 Nov 2026: Added `CLAUDE.md` and `.claude/settings.json` for Claude Code (permissions only; AGENTS.md is unchanged and stays canonical). It records that Cursor via T3 writes code while Claude plans and reviews, with the 24-25 Nov 2026 setup batch as a one-time exception, and that gates run only in a fresh `origin/main` worktree. No runtime change.
 - 2026-11-18: Document Parker’s task-scoped full decision authority in AGENTS.md; all existing gates remain mandatory. No runtime change.
 - 2026-11-16: Added an opt-in, owner-only public portfolio CV source with per-field citations, explicit failure codes, and a fictional DOCX parity regression. The default stays DOCX; no live response, CMS package, or production job was used.
 
